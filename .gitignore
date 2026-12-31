@@ -1,0 +1,24 @@
+chat_app/config.yaml
+chat_app/data/
+chat_app/credentials/
+chat_app/certs/
+chat_app/logs/
+chat_app/backups/
+__pycache__/
+.pytest_cache/
+_to_delete/
+*.db
+*.db-wal
+*.db-shm
+*.secret
+*.key
+*.pem
+chat_app/.venv/
+deploy/.venv/
+deploy/logs/
+private_packages/
+*.zip
+*.before_chat_*
+
+# Release packs and the go-live package (the package holds the certificate key): never to GitHub
+/releases/

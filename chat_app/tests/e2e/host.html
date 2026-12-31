@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>IntelliBI HRIntel</title>
+<style>
+:root{--ink:#16233b;--navy:#0a2a5c;--navy-bg:#0a2a5c;--card:#fff;--line:#dce4f0;--tint:#eaf2ff;--blue:#035fff;--blue2:#4a91e3;--mut:#5b6b85;--bg:#f4f7fb;--field:#f1f5fb;--link:#0b57d0}
+body{margin:0;font:14px Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.topbar{background:#fff;border-bottom:1px solid var(--line);height:56px}.in{display:flex;align-items:center;gap:8px;height:56px;padding:0 16px}.sp{flex:1}
+.bell{position:relative;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:none;color:var(--link);display:flex;align-items:center;justify-content:center;flex:none}
+.bell:hover{background:var(--tint)}.bell svg{width:24px;height:24px}
+.nb{position:absolute;top:0;right:-2px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#e5252a;color:#fff;font-size:10px;font-weight:700;line-height:13px;text-align:center;border:2px solid #fff}
+.who{border:0;background:none;font-weight:700}
+</style></head><body>
+<header class="topbar"><div class="in"><b>IntelliBI HRIntel</b><span class="sp"></span><button class="bell" id="bell" hidden>B</button><button class="who" id="who" type="button" hidden>Me</button></div></header>
+<span id="live" hidden>Live</span><main style="padding:24px"><h1>Page</h1><p>Some portal content.</p></main>
+<script>setTimeout(function(){document.getElementById('who').hidden=false},200)</script>
+<script src="/ibi/chat.js" data-csrf="x-hrintel" data-ready="#who" data-live="#live:not([hidden])" defer></script>
+</body></html>

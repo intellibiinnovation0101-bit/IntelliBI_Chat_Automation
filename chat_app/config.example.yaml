@@ -1,0 +1,48 @@
+# IntelliBI Chat service - copy to config.yaml (config.yaml is not committed). Secrets never go here; they live in credentials/.
+host: 0.0.0.0
+port: 8650
+public_url: https://chat.intellibi.internal
+db_path: data/chat.db                  # outside every web folder
+tls_cert: certs/chat.crt               # made with the same internal root certificate as the portals; empty only for tests
+tls_key: certs/chat.key
+identity_url: https://id.intellibi.internal
+identity_internal_url: ""              # the address this PC uses to reach Identity when it differs (e.g. https://127.0.0.1:8640)
+identity_public_key: credentials/identity_public.pem    # Identity's PUBLIC key only (setup_chat_credentials.py writes it)
+client_secret_path: credentials/chat_client.secret      # this service's own client secret at Identity
+verify_tls: true
+directory_sync_minutes: 5              # how often the list of eligible people is refreshed from Identity
+revocation_poll_seconds: 30            # how often "signed out" notices are fetched; a person who is signed out loses chat within this time
+allowed_origins:                       # only pages from these portals may open a chat connection
+  - https://hr.intellibi.internal
+  - https://crm.intellibi.internal
+  - https://ops.intellibi.internal
+  - https://placement.intellibi.internal
+  - http://crm.intellibi.internal            # SalesIntel is served over plain http inside the office network today
+  - http://ops.intellibi.internal
+  - http://placement.intellibi.internal
+popup_settle_seconds: 25               # a pop-up card shrinks to a small bubble after this long (it never closes by itself)
+retention_years: 3                     # messages older than this are removed every night
+group_max: 50                          # most people in one group
+pin_max: 5                             # most pinned messages in one conversation
+edit_minutes: 15                       # a sender may edit a message for this long (it then shows "edited")
+delete_hours: 24                       # a sender may delete a message for everyone for this long (a marker stays)
+department_groups: true                # one group per department, kept in step with the company directory
+announcer_departments: [HR]            # who may post in Announcements: these departments ...
+announcer_designations: [Director]     # ... and people with these designations
+attachments_enabled: true              # paperclip in the chat window; a file that cannot be scanned is held back, never sent
+file_max_mb: 20
+files_dir: data/files                  # attachments are kept here under random names (back this folder up together with data/chat.db)
+files_per_minute: 10
+scan_command: []                       # empty = Windows Defender (MpCmdRun.exe) if present, else ClamAV; or e.g. ["clamscan", "--no-summary", "{file}"]
+scan_ok_codes: [0]                     # only for a custom scan_command: exit codes meaning "clean" ...
+scan_threat_codes: [1, 2]              # ... and "threat found"; any other result means "could not scan" and the file is held back
+export_authority_designations: [Director]   # who may ask for a compliance export (a second approver is needed when they are in the conversation)
+export_second_approvers: []            # optional employee IDs who may approve when every Director is a party
+export_valid_days: 7                   # an approved export can be prepared once, within this many days
+export_reason_min: 20                  # shortest written reason
+probe_enabled: false                   # true ONLY while proving that a WebSocket passes the port forward (tools/probe_websocket.py), then false again
+notice_required: false                  # false = no "I understand and agree" step before chatting (the notice can still be read in Settings); true = ask everyone once
+away_enabled: true                     # out of office (purple dot): people can set it themselves; HRIntel adds "on leave and no punch-in" automatically
+away_poll_seconds: 120                 # how often chat asks Identity for HRIntel's list
+away_stale_minutes: 40                 # an HRIntel list older than this is ignored (a status someone set by hand still shows)
+away_file: ""                          # tests and demos only: a JSON file instead of asking Identity

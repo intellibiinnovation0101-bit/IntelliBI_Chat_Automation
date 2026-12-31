@@ -1,0 +1,7 @@
+# IntelliBI Chat service - the packages the installer puts into chat_app\.venv
+# (pure-Python or wheel-only choices: nothing here needs a compiler on the Office PC)
+fastapi>=0.110
+uvicorn>=0.27
+websockets>=12
+cryptography>=42
+PyYAML>=6

@@ -1,0 +1,8 @@
+-r requirements.txt
+pytest
+httpx
+fastapi
+uvicorn
+bcrypt
+cryptography
+pyyaml
